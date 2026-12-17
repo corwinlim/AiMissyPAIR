@@ -1,6 +1,6 @@
 # AI Missy (PAIR+)
 
-![PAIR+ logo](web/pair-logo.png)
+<img src="web/pair-logo.png" alt="PAIR+ logo" width="48" height="48">
 
 **AI Missy (PAIR+)** is an offline-first renal-care companion built for the
 [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16)
