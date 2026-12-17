@@ -21,6 +21,22 @@ def connect(db_path):
     conn.execute('PRAGMA busy_timeout=10000')
     conn.execute('CREATE TABLE IF NOT EXISTS observations (id TEXT PRIMARY KEY, ml INTEGER NOT NULL, source TEXT NOT NULL, confirmed_at TEXT NOT NULL)')
     conn.execute('CREATE TABLE IF NOT EXISTS reminders (id TEXT PRIMARY KEY, title TEXT NOT NULL, due_at TEXT NOT NULL, acknowledged INTEGER NOT NULL DEFAULT 0)')
+    # Append-only ledger: historical observations are immutable at the database
+    # layer, so no prompt, agent, or bug can rewrite a care record. New lines
+    # only — like a paper hospital chart.
+    conn.executescript("""
+CREATE TRIGGER IF NOT EXISTS prevent_observations_delete
+BEFORE DELETE ON observations
+BEGIN
+    SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION: Deleting clinical observations is prohibited.');
+END;
+
+CREATE TRIGGER IF NOT EXISTS prevent_observations_update
+BEFORE UPDATE ON observations
+BEGIN
+    SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION: Modifying historical observations is prohibited.');
+END;
+""")
     conn.commit()
     return conn
 
