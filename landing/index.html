@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Missy (PAIR+) — Care doesn't disconnect.</title>
+<meta name="description" content="An offline-first renal-care companion with a confirmation-gated on-device LLM and an append-only care ledger. Built with OpenClaw.">
+<link rel="icon" type="image/png" href="./pair-logo.png">
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#203a31;background:#f5f5ee;--ink:#203a31;--green:#255b43;--sage:#5c7f62;--muted:#5b7066}*{box-sizing:border-box}body{margin:0}
+main{max-width:860px;margin:auto;padding:24px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;letter-spacing:-.6px}
+.brand img{height:34px;border-radius:8px}
+.brand small{font-weight:500;color:#728078}
+.chip{font-size:12px;padding:7px 13px;border-radius:30px;background:#e5eee7;color:#255b43;font-weight:650}
+.hero{padding:40px 0 12px}
+.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:750;color:#3f6a54}
+h1{font-size:clamp(34px,6vw,52px);letter-spacing:-1.8px;line-height:1.08;margin:10px 0}
+.hero p{font-size:17px;color:var(--muted);line-height:1.65;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.card{background:#fff;border:1px solid #e2e7de;border-radius:20px;padding:22px;box-shadow:0 5px 24px #2a47320a}
+.card h2{font-size:17px;margin:0 0 8px;color:var(--green)}
+.card p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+.card .tag{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.5px;color:#3f6a54;background:#e5eee7;border-radius:20px;padding:4px 10px;margin-bottom:10px}
+.pipeline{background:#fff;border:1px solid #e2e7de;border-radius:20px;padding:24px;margin-top:28px}
+.pipeline h2{font-size:18px;margin:0 0 14px;color:var(--green)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step{background:#eef4ee;border:1px solid #dbe6da;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600}
+.arrow{color:#8ba394;font-weight:800}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+a.btn{display:inline-block;border-radius:12px;padding:14px 20px;min-height:20px;font-size:15px;font-weight:700;text-decoration:none;transition:filter .15s}
+a.btn.primary{background:var(--green);color:#fff}
+a.btn.secondary{background:#e5eee8;color:#28543f}
+a.btn:hover{filter:brightness(.95)}
+footer{text-align:center;color:#6d7a72;font-size:12.5px;margin-top:44px;line-height:1.7}
+:focus-visible{outline:3px solid #255b43;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:520px){.card{padding:18px}.hero{padding:28px 0 8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="./pair-logo.png" alt="PAIR+ logo">AI Missy <small>PAIR+</small></div>
+  <span class="chip">OpenClaw Challenge · Round 2</span>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">OFFLINE-FIRST CARE · CONFIRMATION-GATED · APPEND-ONLY</p>
+  <h1>Care doesn't disconnect.</h1>
+  <p>AI Missy is a local-first renal-care companion for families co-caring for
+  elderly relatives. Fluid intake, reminders, and a tamper-evident care ledger —
+  running entirely on one machine, even when the internet is gone.</p>
+</section>
+
+<div class="grid">
+  <section class="card"><span class="tag">ON-DEVICE AI</span><h2>Local QVAC inference</h2>
+    <p>A Llama 3.2 1B model parses "Log 200 ml water" on your own hardware. No cloud call, no mock fallback — the model loading time is part of the demo.</p></section>
+  <section class="card"><span class="tag">HUMAN IN THE LOOP</span><h2>Confirmation gate</h2>
+    <p>Nothing enters the ledger until a human clicks Confirm in the browser. The agent can prepare a draft; only a person commits it.</p></section>
+  <section class="card"><span class="tag">APPEND-ONLY LEDGER</span><h2>Paper hospital chart rule</h2>
+    <p>Like a real chart, corrections append new lines. SQLite triggers hard-abort any UPDATE or DELETE of historical observations — for every caller.</p></section>
+  <section class="card"><span class="tag">OPENCLAW INTEGRATION</span><h2>The agent can't touch the ledger</h2>
+    <p>The OpenClaw skill exposes five scoped commands — status, reminders, acknowledgment, and an honestly abstaining food index. No log subcommand exists. That refusal is tested.</p></section>
+</div>
+
+<section class="pipeline">
+  <h2>How one observation enters the ledger</h2>
+  <div class="steps">
+    <span class="step">Caregiver text</span><span class="arrow">→</span>
+    <span class="step">Local QVAC extraction</span><span class="arrow">→</span>
+    <span class="step">Envelope + original-text verification</span><span class="arrow">→</span>
+    <span class="step">Human confirms</span><span class="arrow">→</span>
+    <span class="step">SQLite (replay-proof, append-only)</span>
+  </div>
+</section>
+
+<div class="cta">
+  <a class="btn primary" href="https://github.com/corwinlim/AiMissyPAIR">View the repository</a>
+  <a class="btn secondary" href="https://github.com/corwinlim/AiMissyPAIR#judge-quick-test-60-seconds">60-second judge test</a>
+  <a class="btn secondary" href="https://github.com/freshcanibowl/ACE">Companion Round-2 product</a>
+</div>
+
+<footer>
+  Synthetic demo data only · Not a medical device; no medical or nutrition advice.<br>
+  Submission for the <a href="https://dev.to/challenges/openclaw-2026-12-16">OpenClaw Challenge: Round 2</a> — All I Want for Clawmas.
+</footer>
+</main>
+</body>
+</html>
